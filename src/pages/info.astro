@@ -69,7 +69,8 @@ import PortfolioGrid from "../components/PortfolioGrid.astro";
 
 <style>
   :global(.about) {
-    margin: 60px 24px 140px;
+    margin: 24px 24px 140px;
+    min-height: calc(100vh - 24px);
     align-items: start;
   }
 
@@ -115,6 +116,7 @@ import PortfolioGrid from "../components/PortfolioGrid.astro";
       grid-template-columns: 1fr;
       gap: 28px;
       margin: 24px 0 80px;
+      min-height: calc(100svh - 24px);
     }
 
     :global(.about-left) {
