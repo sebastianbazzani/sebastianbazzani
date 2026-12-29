@@ -7,12 +7,12 @@ export function getStaticPaths() {
     {
       slug: "peephole",
       title: "Peephole",
-      src: "https://player.vimeo.com/video/455593258?dnt=1",
+      src: "https://www.youtube-nocookie.com/embed/tp4Z4wQQ4xw?rel=0",
     },
     {
       slug: "octopus-factory",
       title: "Octopus Factory",
-      src: "https://www.youtube-nocookie.com/embed/NWcJ2d_jlZw?rel=0",
+      src: "https://player.vimeo.com/video/409474183?dnt=1",
     },
     {
       slug: "hermanas",
@@ -89,6 +89,26 @@ export function getStaticPaths() {
       title: "The Story Behind Things × RTVCPlay",
       src: "https://www.youtube-nocookie.com/embed/jV-W08sz98Q?rel=0",
     },
+    {
+      slug: "mysteryland",
+      title: "Mysteryland",
+      src: "https://player.vimeo.com/video/177824710?dnt=1",
+    },
+    {
+      slug: "find-your-vibe",
+      title: "Find Your Vibe",
+      src: "https://www.youtube-nocookie.com/embed/CshgzbS9eNM?rel=0",
+    },
+    {
+      slug: "vitalis-breathe-easy",
+      title: "Breathe Easy, Sleep Easy × Vitalis",
+      src: "https://www.youtube-nocookie.com/embed/zH_UGaurBRs?rel=0",
+    },
+    {
+      slug: "vitalis-less-drama",
+      title: "Less Drama, Better Breathing × Vitalis",
+      src: "https://www.youtube-nocookie.com/embed/hlIJmqNk7Wo?rel=0",
+    },
   ];
 
   return projects.map(({ slug, ...project }) => ({
@@ -119,7 +139,7 @@ const { title, src } = Astro.props;
 
 <style>
   .project-page {
-    margin: 0 0 48px;
+    margin: 24px 0 48px;
   }
 
   .video-frame {
