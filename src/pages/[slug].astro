@@ -38,6 +38,10 @@ export function getStaticPaths() {
       slug: "learn-english",
       title: "Learn English with Platzi",
       src: "https://www.youtube-nocookie.com/embed/0KjO8-nvgLc?rel=0",
+      additionalSources: [
+        "https://www.youtube-nocookie.com/embed/fOQiJrF8kyY?rel=0",
+        "https://www.youtube-nocookie.com/embed/RdfyIsJv0o8?rel=0",
+      ],
     },
     {
       slug: "learn-english-2",
@@ -117,21 +121,23 @@ export function getStaticPaths() {
   }));
 }
 
-const { title, src } = Astro.props;
+const { title, src, additionalSources = [] } = Astro.props;
 ---
 
 <BaseLayout showHeader={false}>
   <section class="project-page" aria-label={title}>
-    <div class="video-frame">
-      <iframe
-        src={src}
-        title={title}
-        loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen
-      ></iframe>
-    </div>
+    {[src, ...additionalSources].map((videoSrc, index) => (
+      <div class="video-frame">
+        <iframe
+          src={videoSrc}
+          title={index === 0 ? title : `${title} · Ad ${index + 1}`}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    ))}
   </section>
 
   <PortfolioGrid />
@@ -139,6 +145,8 @@ const { title, src } = Astro.props;
 
 <style>
   .project-page {
+    display: grid;
+    gap: 24px;
     margin: 24px 0 48px;
   }
 
