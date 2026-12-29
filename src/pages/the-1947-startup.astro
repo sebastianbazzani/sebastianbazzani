@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PortfolioGrid from "../components/PortfolioGrid.astro";
+---
+
+<BaseLayout showHeader={false}>
+  <section class="film-page" aria-label="The 1947 Startup film">
+    <div class="film-player">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/EBS-5CeXNTA?rel=0"
+        title="The 1947 Startup"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+
+  <PortfolioGrid />
+</BaseLayout>
+
+<style>
+  .film-page {
+    margin: 32px 24px 48px;
+  }
+
+  .film-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #111;
+    overflow: hidden;
+  }
+
+  .film-player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (max-width: 700px) {
+    .film-page {
+      margin: 20px 12px 32px;
+    }
+  }
+</style>
