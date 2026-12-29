@@ -1,0 +1,128 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PortfolioGrid from "../components/PortfolioGrid.astro";
+
+const projects = [
+  {
+    slug: "peephole",
+    title: "Peephole",
+    videos: [{ title: "Peephole", src: "https://player.vimeo.com/video/455593258?dnt=1" }],
+  },
+  {
+    slug: "octopus-factory",
+    title: "Octopus Factory",
+    videos: [{ title: "Octopus Factory", src: "https://www.youtube-nocookie.com/embed/NWcJ2d_jlZw?rel=0" }],
+  },
+  {
+    slug: "hermanas",
+    title: "Hermanas",
+    videos: [{ title: "Hermanas", src: "https://www.youtube-nocookie.com/embed/PZMgup8ewrI?rel=0" }],
+  },
+  {
+    slug: "antofagasta-new-york",
+    title: "Antofagasta, New York",
+    videos: [{ title: "Antofagasta, New York", src: "https://www.youtube-nocookie.com/embed/KTGe4riyZYU?rel=0" }],
+  },
+  {
+    slug: "business-from-scratch",
+    title: "Business from Scratch",
+    videos: [{ title: "Business from Scratch", src: "https://www.youtube-nocookie.com/embed/IZdYcWkOZWY?rel=0" }],
+  },
+  {
+    slug: "playing-to-win",
+    title: "Playing to Win × TTEC",
+    videos: [{ title: "Playing to Win × TTEC", src: "https://www.youtube-nocookie.com/embed/9Y_uOulVA28?rel=0" }],
+  },
+  {
+    slug: "learn-english",
+    title: "Learn English with Platzi",
+    videos: [
+      { title: "Learn English with Platzi — film 1", src: "https://www.youtube-nocookie.com/embed/0KjO8-nvgLc?rel=0" },
+      { title: "Learn English with Platzi — film 2", src: "https://www.youtube-nocookie.com/embed/fOQiJrF8kyY?rel=0" },
+      { title: "Learn English with Platzi — film 3", src: "https://www.youtube-nocookie.com/embed/RdfyIsJv0o8?rel=0" },
+    ],
+  },
+  {
+    slug: "la-casa-de-la-plata",
+    title: "The House of Money × Bancolombia",
+    videos: [{ title: "The House of Money × Bancolombia", src: "https://www.youtube-nocookie.com/embed/Wd5du5l-Wco?rel=0" }],
+  },
+  {
+    slug: "be-the-spark",
+    title: "Be the Spark × TTEC",
+    videos: [{ title: "Be the Spark × TTEC", src: "https://www.youtube-nocookie.com/embed/2x14VwVTvr8?rel=0" }],
+  },
+  {
+    slug: "parkour",
+    title: "Parkour × Platzi",
+    videos: [{ title: "Parkour × Platzi", src: "https://www.youtube-nocookie.com/embed/VKzOKQ7c-f0?rel=0" }],
+  },
+];
+
+export function getStaticPaths() {
+  return projects.map(({ slug, ...project }) => ({
+    params: { slug },
+    props: project,
+  }));
+}
+
+const { title, videos } = Astro.props;
+---
+
+<BaseLayout showHeader={false}>
+  <main class="project-page">
+    <h1>{title}</h1>
+    <div class="video-list">
+      {videos.map((video) => (
+        <div class="video-frame">
+          <iframe
+            src={video.src}
+            title={video.title}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      ))}
+    </div>
+  </main>
+
+  <PortfolioGrid />
+</BaseLayout>
+
+<style>
+  .project-page {
+    padding: 24px 24px 0;
+  }
+
+  h1 {
+    margin: 0 0 20px;
+    font: 400 16px/1.4 "General Sans", sans-serif;
+  }
+
+  .video-list {
+    display: grid;
+    gap: 24px;
+  }
+
+  .video-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #111;
+    overflow: hidden;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (max-width: 700px) {
+    .project-page {
+      padding: 16px 12px 0;
+    }
+  }
+</style>
