@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PortfolioGrid from "../components/PortfolioGrid.astro";
 ---
 
-<BaseLayout>
+<BaseLayout showHeader={false}>
   <section class="about">
     <div class="about-left">
       <img
@@ -46,20 +46,83 @@ import PortfolioGrid from "../components/PortfolioGrid.astro";
 
       <h2>CONTACT</h2>
 
-      <p class="contact-line">
-        <a href="mailto:sebastianbazzani@gmail.com">
-          <strong>sebastianbazzani@gmail.com</strong>
+      <div class="contact-details">
+        <a href="mailto:sebastianbazzani@gmail.com">sebastianbazzani@gmail.com</a>
+        <p>
+          Independent film projects through
+          <a href="https://www.instagram.com/extranjero.films/" target="_blank" rel="noreferrer">
+            Extranjero Films
+          </a>
+        </p>
+        <a href="https://www.linkedin.com/in/sebasbazzani/" target="_blank" rel="noreferrer">
+          LinkedIn
         </a>
-      </p>
-
-      <p class="contact-note">
-        Independent film projects through
-        <a href="https://instagram.com/extranjerofilms" target="_blank" rel="noreferrer">
-          Extranjero Films
+        <a href="https://www.instagram.com/sebasbazzani/" target="_blank" rel="noreferrer">
+          Instagram
         </a>
-      </p>
+      </div>
     </div>
   </section>
 
   <PortfolioGrid />
 </BaseLayout>
+
+<style>
+  :global(.about) {
+    margin-top: 0;
+    align-items: start;
+  }
+
+  :global(.about-left) {
+    padding-top: 0;
+  }
+
+  :global(.about-right p) {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  :global(.about-right h2) {
+    margin-bottom: 20px;
+  }
+
+  :global(.contact-details) {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    font-family: "General Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  :global(.contact-details p) {
+    margin: 0;
+    font-size: inherit;
+  }
+
+  :global(.contact-details a) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :global(.contact-details a:hover) {
+    opacity: 0.6;
+  }
+
+  @media (max-width: 800px) {
+    :global(.about) {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin: 0 0 80px;
+    }
+
+    :global(.about-left) {
+      padding: 0;
+    }
+
+    :global(.about-photo) {
+      max-width: 560px;
+    }
+  }
+</style>
