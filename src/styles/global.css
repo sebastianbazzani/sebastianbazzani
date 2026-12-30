@@ -260,6 +260,19 @@ footer a:last-child{
   }
 }
 
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .is-scroll-revealing > img,
+  .is-scroll-revealing > video.loop-preview {
+    animation:
+      card-image-rise 1600ms cubic-bezier(.22, 1, .36, 1) both,
+      card-image-fade 1000ms ease-out both;
+  }
+
+  .is-scroll-revealing > .caption {
+    animation: card-caption-drop 1600ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+
 /* ---------- ABOUT ---------- */
 
 .about{
