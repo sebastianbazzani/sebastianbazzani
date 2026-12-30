@@ -194,23 +194,48 @@
 <script>
   const revealCards = Array.from(document.querySelectorAll<HTMLElement>("main .row > .poster"));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const revealLine = () => window.innerHeight * 0.82;
 
-  if (!reduceMotion.matches && "IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px" },
-    );
+  if (!reduceMotion.matches) {
+    let lastScrollY = window.scrollY;
 
     revealCards.forEach((card) => {
-      card.classList.add("scroll-reveal");
-      revealObserver.observe(card);
+      card.dataset.revealArmed = String(card.getBoundingClientRect().top > revealLine());
     });
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        const currentScrollY = window.scrollY;
+        const movingDown = currentScrollY > lastScrollY;
+        lastScrollY = currentScrollY;
+
+        revealCards.forEach((card) => {
+          const bounds = card.getBoundingClientRect();
+          const isBelowRevealLine = bounds.top > revealLine();
+
+          if (!movingDown) {
+            if (isBelowRevealLine) {
+              card.dataset.revealArmed = "true";
+              card.classList.remove("is-scroll-revealing");
+            }
+            return;
+          }
+
+          if (
+            card.dataset.revealArmed === "true" &&
+            bounds.top <= revealLine() &&
+            bounds.bottom > 0
+          ) {
+            card.dataset.revealArmed = "false";
+            card.classList.remove("is-scroll-revealing");
+            void card.offsetWidth;
+            card.classList.add("is-scroll-revealing");
+          }
+        });
+      },
+      { passive: true },
+    );
   }
 </script>
 
