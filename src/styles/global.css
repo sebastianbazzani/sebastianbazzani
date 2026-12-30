@@ -228,17 +228,17 @@ footer a:last-child{
 
 .is-scroll-revealing > img,
 .is-scroll-revealing > video.loop-preview {
-  animation: card-image-enter 1050ms cubic-bezier(.22, .68, 0, 1) both;
+  animation: card-image-enter 1400ms cubic-bezier(.22, 1, .36, 1) both;
 }
 
 .is-scroll-revealing > .caption {
-  animation: card-caption-enter 1050ms cubic-bezier(.22, .68, 0, 1) both;
+  animation: card-caption-enter 1400ms cubic-bezier(.22, 1, .36, 1) both;
 }
 
 @keyframes card-image-enter {
   from {
     opacity: .25;
-    transform: translateY(34px);
+    transform: translateY(26px);
   }
   to {
     opacity: 1;
@@ -249,7 +249,7 @@ footer a:last-child{
 @keyframes card-caption-enter {
   from {
     opacity: .25;
-    transform: translateY(-14px);
+    transform: translateY(-10px);
   }
   to {
     opacity: 1;
