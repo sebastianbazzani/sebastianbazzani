@@ -345,6 +345,17 @@ footer a:last-child{
     opacity:.6;
 }
 
+.learn-english-feature {
+  display:grid;
+  grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr);
+  gap:12px;
+  align-items:center;
+}
+
+.learn-english-feature .caption {
+  margin-top:0;
+}
+
 /* Mobile layout: keep the desktop composition above 700px unchanged. */
 @media (max-width: 700px) {
   header {
@@ -415,6 +426,14 @@ footer a:last-child{
     aspect-ratio: 16 / 9;
     height: auto;
     object-fit: cover;
+  }
+
+  .learn-english-feature {
+    display:block;
+  }
+
+  .learn-english-feature .caption {
+    margin-top:4px;
   }
 
   .caption {
