@@ -34,7 +34,7 @@
   </a>
 
   <a class="poster" href="/playing-to-win">
-    <img class="landscape" src="/images/projects/playingtowin.webp" alt="">
+    <video class="loop-preview landscape" data-loop-src="/videos/playing-to-win.mp4" poster="/images/projects/playingtowin.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="caption">PLAYING TO WIN × TTEC – AI</div>
   </a>
 
@@ -42,30 +42,26 @@
 <section class="row three">
 
   <a class="poster" href="/learn-english">
-    <img class="landscape" src="/images/projects/clumsychef1.webp" alt="">
-    <div class="caption">
-      LEARN ENGLISH – CLUMSY CHEF × PLATZI
-    </div>
+    <img class="landscape" src="/images/projects/clumsychef2.webp" alt="">
+    <div class="caption"></div>
   </a>
 
   <a class="poster" href="/learn-english">
-    <img class="landscape" src="/images/projects/clumsychef2.webp" alt="">
-    <div class="caption">
-    </div>
+    <video class="loop-preview landscape" data-loop-src="/videos/learn-working.mp4" poster="/images/projects/clumsychef1.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="caption">LEARN ENGLISH – CLUMSY CHEF × PLATZI</div>
   </a>
 
   <a class="poster" href="/learn-english">
     <img class="landscape" src="/images/projects/clumsychef3.webp" alt="">
-    <div class="caption">
-    </div>
+    <div class="caption"></div>
   </a>
-  
-  </section>
+
+</section>
 
 <section class="row sixty-forty">
 
   <a class="poster" href="/mysteryland">
-    <img src="/images/projects/mysteryland.webp" alt="">
+    <video class="loop-preview" data-loop-src="/videos/mysteryland.mp4" poster="/images/projects/mysteryland.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="caption">MYSTERYLAND</div>
   </a>
 
@@ -79,7 +75,7 @@
 <section class="row forty-sixty">
 
   <a class="poster" href="/rebrand">
-    <img src="/images/projects/ttecrebrand.webp" alt="">
+    <video class="loop-preview" data-loop-src="/videos/ttec-rebrand.mp4" poster="/images/projects/ttecrebrand.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="caption">REBRAND × TTEC</div>
   </a>
 
@@ -92,14 +88,14 @@
 
   <section class="row three">
 
-  <a class="poster" href="/parkour">
-    <img class="landscape" src="/images/projects/parkour.webp" alt="">
-    <div class="caption">PARKOUR × PLATZI</div>
-  </a>
-
   <a class="poster" href="/let-me-know">
     <img class="landscape" src="/images/projects/tellmehow.webp" alt="">
     <div class="caption">LET ME KNOW × TTEC – AI</div>
+  </a>
+
+  <a class="poster" href="/parkour">
+    <video class="loop-preview landscape" data-loop-src="/videos/parkour.mp4" poster="/images/projects/parkour.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="caption">PARKOUR × PLATZI</div>
   </a>
 
   <a class="poster" href="/evolve">
@@ -111,12 +107,12 @@
 <section class="row two">
 
   <a class="poster" href="/find-your-vibe">
-    <img class="landscape" src="https://img.youtube.com/vi/CshgzbS9eNM/maxresdefault.jpg" alt="Find Your Vibe × Objet">
+    <video class="loop-preview landscape" data-loop-src="/videos/find-your-vibe.mp4" poster="https://img.youtube.com/vi/CshgzbS9eNM/maxresdefault.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="caption">FIND YOUR VIBE × OBJET – AI</div>
   </a>
 
   <a class="poster" href="/flying-executives">
-    <img class="landscape" src="/images/projects/flyingexecutives.webp" alt="">
+    <video class="loop-preview landscape" data-loop-src="/videos/flying-executives.mp4" poster="/images/projects/flyingexecutives.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="caption">
       FLYING EXECUTIVES × TTEC – AI
     </div>
@@ -126,7 +122,7 @@
 <section class="row seventy-thirty">
 
   <a class="poster" href="/be-the-spark">
-    <img src="/images/projects/bethespark.webp" alt="">
+    <video class="loop-preview" data-loop-src="/videos/be-the-spark.mp4" poster="/images/projects/bethespark.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="caption">
       BE THE SPARK – SPEC AD × TTEC – AI
     </div>
@@ -145,7 +141,52 @@
   </a>
 
   <a class="poster" href="#">
-    <img class="landscape" src="/images/projects/other-stuff.webp" alt="Other AI Experiments">
+    <video class="loop-preview landscape" data-loop-src="/videos/other-ai-experiments.mp4" poster="/images/projects/other-stuff.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="caption">OTHER AI EXPERIMENTS</div>
   </a>
 </section>
+<script>
+  const loopVideos = Array.from(
+    document.querySelectorAll<HTMLVideoElement>("video.loop-preview[data-loop-src]"),
+  );
+  const desktopMotion = window.matchMedia(
+    "(min-width: 701px) and (prefers-reduced-motion: no-preference)",
+  );
+  let loopObserver: IntersectionObserver | undefined;
+
+  const updateLoopPlayback = () => {
+    loopObserver?.disconnect();
+
+    if (!desktopMotion.matches) {
+      loopVideos.forEach((video) => {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      });
+      return;
+    }
+
+    loopObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) {
+            if (!video.getAttribute("src")) {
+              video.src = video.dataset.loopSrc ?? "";
+              video.load();
+            }
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { rootMargin: "160px 0px", threshold: 0.01 },
+    );
+
+    loopVideos.forEach((video) => loopObserver?.observe(video));
+  };
+
+  updateLoopPlayback();
+  desktopMotion.addEventListener("change", updateLoopPlayback);
+</script>
