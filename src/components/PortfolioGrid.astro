@@ -151,7 +151,7 @@
     document.querySelectorAll<HTMLVideoElement>("video.loop-preview[data-loop-src]"),
   );
   const desktopMotion = window.matchMedia(
-    "(min-width: 701px) and (prefers-reduced-motion: no-preference)",
+    "(prefers-reduced-motion: no-preference)",
   );
   let loopObserver: IntersectionObserver | undefined;
 
