@@ -228,7 +228,9 @@ footer a:last-child{
 
 .is-scroll-revealing > img,
 .is-scroll-revealing > video.loop-preview {
-  animation: card-image-rise 1400ms cubic-bezier(.22, 1, .36, 1) both;
+  animation:
+    card-image-rise 1400ms cubic-bezier(.22, 1, .36, 1) both,
+    card-image-fade 1000ms ease-out both;
 }
 
 .is-scroll-revealing > .caption {
@@ -243,6 +245,11 @@ footer a:last-child{
 @keyframes card-caption-drop {
   from { transform: translateY(-10px); }
   to { transform: translateY(0); }
+}
+
+@keyframes card-image-fade {
+  from { opacity: .38; }
+  to { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
