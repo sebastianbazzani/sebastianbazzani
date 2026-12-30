@@ -230,13 +230,13 @@ footer a:last-child{
 .is-scroll-revealing > video.loop-preview {
   animation:
     card-image-rise 1400ms cubic-bezier(.22, 1, .36, 1) both,
-    card-fade-in 1900ms cubic-bezier(.4, 0, .2, 1) both;
+    card-fade-in 1600ms cubic-bezier(.4, 0, .2, 1) both;
 }
 
 .is-scroll-revealing > .caption {
   animation:
     card-caption-drop 1400ms cubic-bezier(.22, 1, .36, 1) both,
-    card-fade-in 1900ms cubic-bezier(.4, 0, .2, 1) both;
+    card-fade-in 1600ms cubic-bezier(.4, 0, .2, 1) both;
 }
 
 @keyframes card-image-rise {
