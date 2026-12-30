@@ -225,6 +225,23 @@ footer a:last-child{
     justify-self:end;
 }
 
+
+.scroll-reveal {
+  opacity: .2;
+  transition: opacity 700ms ease;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transition: none;
+  }
+}
+
 /* ---------- ABOUT ---------- */
 
 .about{
