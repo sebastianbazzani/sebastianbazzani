@@ -228,7 +228,7 @@ footer a:last-child{
 
 .scroll-reveal {
   opacity: .2;
-  transition: opacity 700ms ease;
+  transition: opacity 1000ms ease-out;
 }
 
 .scroll-reveal.is-visible {
